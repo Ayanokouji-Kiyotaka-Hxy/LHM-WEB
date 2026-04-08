@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #030303;
+  font-family: "Space Grotesk", sans-serif;
+  color: #e6e6e6;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-image:
+    linear-gradient(rgba(0, 255, 100, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 100, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 自定义滚动条 —— 绿色荧光 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccff00;
+  border-radius: 10px;
+  box-shadow: 0 0 6px #00ff99;
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 255, 100, 0.1) 50%
+  );
+  background-size: 100% 8px;
+  pointer-events: none;
+  animation: scan-move 20s linear infinite;
+  z-index: 1;
+}
+
+@keyframes scan-move {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 100%;
+  }
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid #ccff00;
+  box-shadow:
+    0 4px 20px rgba(0, 255, 100, 0.15),
+    inset 0 1px 0 rgba(255, 235, 80, 0.2);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0 auto;
+  height: 100px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: 100%; /* 继承 nav 高度 */
+  line-height: 0; /* 消除幽灵空白 */
+}
+
+.logo img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.nav-links {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2em;
+}
+
+.nav-links a {
+  width: 8rem;
+  color: #e0e0e0;
+  text-decoration: none;
+  font-weight: bolder;
+  transition: 0.3s;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  font-family: "Orbitron", monospace;
+  position: relative;
+  cursor: pointer;
+  text-align: center;
+}
+
+.nav-links a.active {
+  color: #ccff00;
+  text-shadow: 0 0 8px #aaff00;
+  transform: translateY(-2px);
+}
+
+.nav-links a:hover {
+  color: #ccff00;
+  text-shadow: 0 0 8px #aaff00;
+  transform: translateY(-2px);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #ccff00;
+  transition: 0.3s;
+  box-shadow: 0 0 6px #b3ff00;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
